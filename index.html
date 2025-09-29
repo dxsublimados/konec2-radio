@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#969696" />
+  <title>KONECTA2 RADIO</title>
+
+  <!-- Manifest para PWA -->
+  <link rel="manifest" href="/manifest.json" />
+
+  <!-- Iconos para dispositivos -->
+  <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192x192.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/icons/icon-180x180.png" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+
+  <!-- Fuente personalizada -->
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam:wght@400;600&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Be Vietnam', sans-serif;
+      background-color: #ffffff;
+      color: #000000;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 16px;
+    }
+
+    #extassisnetwork {
+      width: 100%;
+      max-width: 360px;
+      height: auto;
+      min-height: 450px;
+      border-radius: 16px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+      overflow: hidden;
+    }
+
+    @media (max-width: 400px) {
+      #extassisnetwork {
+        height: 420px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="extassisnetwork"></div>
+
+  <!-- Scripts -->
+  <script src="https://code.jquery.com/jquery-3.2.1.min.js"></script>
+  <script src="https://extassisnetwork.com/player/Luna/luna.js"></script>
+
+  <script>
+    $(document).ready(function () {
+      $("#extassisnetwork").lunaradio({
+        streamurl: "https://stream-172.zeno.fm/843gr5mbbm8uv?zt=eyJhbGciOiJIUzI1NiJ9.eyJzdHJlYW0iOiI4NDNncjVtYmJtOHV2IiwiaG9zdCI6InN0cmVhbS0xNzIuemVuby5mbSIsInJ0dGwiOjUsImp0aSI6InNLN1Q3cTJWVGctcmxSOFMtREhBNUEiLCJpYXQiOjE3NDI0NDU3ODksImV4cCI6MTc0MjQ0NTg0OX0.97HR5OmIx89c_FX8LT5dYkJYIBW_W9_ryMrks2Tbb5k",
+        radioname: "KONECTA2 RADIO",
+        coverimage: "",
+        onlycoverimage: false,
+        userinterface: "big",
+        backgroundcolor: "#ffffff",
+        fontcolor: "#000000",
+        hightlightcolor: "#969696",
+        fontname: "Be Vietnam",
+        googlefont: "Be Vietnam",
+        fontratio: "0.4",
+        scroll: "true",
+        coverstyle: "animated",
+        usevisualizer: "real",
+        visualizertype: "6",
+        streamtype: "shoutcast2",
+        shoutcastpath: "/stream",
+        shoutcastid: "1",
+        metadatainterval: "5000",
+        volume: "100",
+        usestreamcorsproxy: "true"
+      });
+    });
+  </script>
+
+  <!-- Registrar Service Worker -->
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('/sw.js')
+          .then(reg => console.log('Service Worker registrado:', reg.scope))
+          .catch(err => console.error('Error al registrar SW:', err));
+      });
+    }
+  </script>
+</body>
+</html>
